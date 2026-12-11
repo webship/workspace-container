@@ -14,3 +14,11 @@ terminal sessions in the project: start, stop, restart, status, logs, shell and 
 plus the site link), answers the up/down caption after the row is drawn, and adds the "scaffold a
 project file here" option to New folder. The `ContainerRuntime` says what differs: how a folder is
 detected as a project, the CLI, how to tell whether it is up, the verbs and their commands.
+
+## Languages
+
+The strings this package draws are in `i18n/en.json`, written from the sources by the core's extractor, and translated in `i18n/ar.json`. A plugin that registers through this package gets them on a dashboard that speaks more than English; an older one shows the English text.
+
+After changing a text a person reads, run `WORKSPACE_APP=<core>/core/workspace-app npm run i18n` and add its translation to each catalog: `npm test` fails on a string that is not in the catalogs.
+
+The owner's words: `label:` in a member plugin's settings names its menu button instead of the provider's, one string or one per language (`label: { en: Acme Cloud, ar: … }`), falling back to the provider's name; `ownerLabel()` in `src/i18n.ts`, read on an older dashboard as its English.

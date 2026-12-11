@@ -11,6 +11,7 @@ import path from 'path';
 import type { ActionContext, Form, PluginApi, RowContext } from '@webship.co/workspace-plugin-api';
 
 import type { ContainerProject, ContainerRuntime } from './runtime';
+import { addCatalogs, ownerLabel } from './i18n';
 
 export * from './runtime';
 
@@ -42,6 +43,7 @@ export function detectByFiles(projectDir: string, files: string[]): ContainerPro
 }
 
 export function registerContainer(api: PluginApi, r: ContainerRuntime): void {
+  addCatalogs(api);
   const { esc, workspaceDir, listProjects, screenAction, NAME_RE } = api.lib;
   // The dashboard draws a Tabler icon by name; one older than iconHtml keeps the server it always had.
   const icon = typeof api.lib.iconHtml === 'function'
@@ -77,7 +79,7 @@ export function registerContainer(api: PluginApi, r: ContainerRuntime): void {
   const item = (name: string, v: { label: string; icon: string; danger?: boolean }, vals: () => string) =>
     `<li><a href hx-post="${post(`verb-${name}`)}" ${vals()}${v.danger ? ' class="uk-text-danger"' : ''}><span uk-icon="icon: ${esc(v.icon)}; ratio: .7"></span> ${esc(v.label)}</a></li>`;
 
-  api.addRowMenu(r.id, { label: r.label, row: 0 }, ({ project, dir, allowed, vals }: RowContext) => {
+  api.addRowMenu(r.id, { label: ownerLabel(api, r.label), row: 0 }, ({ project, dir, allowed, vals }: RowContext) => {
     if (allowed.size && !allowed.has(r.id)) return null;
     const pdir = path.join(dir, project);
     const p = projectOf(pdir);
@@ -91,7 +93,7 @@ export function registerContainer(api: PluginApi, r: ContainerRuntime): void {
       else groups.other.push(html);
     }
     return `<span class="act-with-status"><div class="uk-inline act-menu act-menu-${esc(r.id)} act-menu-container">
-        <button class="uk-button uk-button-default uk-button-small" type="button" title="${esc(r.title)}: ${esc(p.file)}">${icon} ${esc(r.label)} <span uk-icon="icon: chevron-down; ratio: .6"></span></button>
+        <button class="uk-button uk-button-default uk-button-small" type="button" title="${esc(r.title)}: ${esc(p.file)}">${icon} ${esc(ownerLabel(api, r.label))} <span uk-icon="icon: chevron-down; ratio: .6"></span></button>
         <div uk-dropdown="mode: click; pos: bottom-right"><ul class="uk-nav uk-dropdown-nav">
           <li class="uk-nav-header" data-group="project">${esc(p.name || project)} · ${esc(p.file)}</li>
           ${p.url ? `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span uk-icon="icon: link-external; ratio: .7"></span> Open the site</a></li>` : ''}
