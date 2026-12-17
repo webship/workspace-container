@@ -1,5 +1,9 @@
 # @webship.co/workspace-container
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-container) · [GitHub](https://github.com/webship/workspace-container) · [Issues](https://github.com/webship/workspace-container/issues) · [Releases](https://github.com/webship/workspace-container/releases) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 The container family's shared base for [Webship Workspace](https://github.com/webship/workspace)
 plugins. A runtime plugin (`@webship.co/workspace-docker`, `-lando`, `-docksal`, `-podman`,
 `-kubernetes`) is one call plus its runtime:
@@ -14,6 +18,14 @@ terminal sessions in the project: start, stop, restart, status, logs, shell and 
 plus the site link), answers the up/down caption after the row is drawn, and adds the "scaffold a
 project file here" option to New folder. The `ContainerRuntime` says what differs: how a folder is
 detected as a project, the CLI, how to tell whether it is up, the verbs and their commands.
+
+## Install
+
+```bash
+npm install @webship.co/workspace-container
+```
+
+In a member plugin of the family, as a dependency. A workspace gets it with that plugin: `bash core/scripts/plugins.sh --require <plugin> --with-needs`.
 
 ## Languages
 
